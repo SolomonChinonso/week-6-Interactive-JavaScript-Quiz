@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Quiz</title>
+</head>
+<body>
+  <script>
+    console.log("Welcome to Javascript Quiz");
+
+    
+    const questions = [
+      {
+        prompt: "1. What keyword is used to declare a non-constant variable in Javascript?",
+        answer: "let"
+      },
+      {
+        prompt: "2. Addition belongs to what family of operators?",
+        answer: "arithmetic operators"
+      },
+      {
+        prompt: "3. True or False belongs to which data type?",
+        answer: "boolean"
+      },
+      {
+        prompt: "4. Which statement is used to stop a loop?",
+        answer: "break"
+      },
+      {
+        prompt: "5. Javascript is both frontend and backend language (true or false)",
+        answer: "true"
+      }
+    ];
+
+    let replay;
+
+    
+    do {
+      let score = 0;
+      let incorrectAnswers = [];
+
+      
+      for (let i = 0; i < questions.length; i++) {
+        let userAnswer = prompt(questions[i].prompt);
+
+        if (userAnswer.toLowerCase() === questions[i].answer.toLowerCase()) {
+          alert("✅ Correct!");
+          score++;
+        } else {
+          alert(`❌ Incorrect! The correct answer is: ${questions[i].answer}`);
+          incorrectAnswers.push(questions[i].prompt);
+        }
+      }
+ 
+      
+      alert(`Quiz Completed!\nYour final score: ${score}/${questions.length}`);
+
+      if (incorrectAnswers.length > 0) {
+        alert("You missed these questions:\n- " + incorrectAnswers.join("\n- "));
+      }
+
+      
+      replay = prompt("Do you want to retake the quiz? (yes or no)");
+
+    } while (replay && replay.toLowerCase() === "yes");
+
+    console.log("Thanks for playing the JavaScript Quiz! 👋");
+  </script>
+</body>                                  
+</html>
